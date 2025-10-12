@@ -17,14 +17,14 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
     });
-/*
-    // サービスカードの開閉
+
+    // サービスカードの開閉（アコーディオン）
     document.querySelectorAll('.service-card').forEach(card => {
         card.addEventListener('click', function() {
+            // 既にactiveの場合は閉じる、そうでなければ開く
             this.classList.toggle('active');
         });
     });
-*/
     
     // フェードインアニメーション
     const observerOptions = {

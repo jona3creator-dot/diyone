@@ -15,7 +15,7 @@ get_header(); ?>
         </div>
     </section>
 
-<!-- サービスセクション（修正版 - display切り替え方式） -->
+<!-- サービスセクション -->
 <section id="services" class="section services">
     <div class="container">
         <h2 class="section-title fade-in">Service</h2>
@@ -31,7 +31,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">企業PR動画、商品紹介、イベント映像など、目的に応じた高品質な映像コンテンツを制作。AI技術も活用し効率的で革新的な制作を実現します</p>
                     <ul class="service-features">
                         <li>企業PR・会社紹介動画</li>
@@ -51,7 +51,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">サムネイル、バナー、ロゴ、チラシまで、ブランドイメージを向上させるデザインを提供。AIデザインツールも駆使し、迅速で高品質な制作をお約束します</p>
                     <ul class="service-features">
                         <li>ロゴ・ブランドアイデンティティ</li>
@@ -71,7 +71,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">コーポレートサイトからECサイトまで、目的に応じたWebサイトを制作。レスポンシブ対応とSEO最適化で成果につながるサイトを提供します</p>
                     <ul class="service-features">
                         <li>コーポレートサイト制作</li>
@@ -91,7 +91,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">Instagram、Twitter、TikTokなど各SNSの特性を活かした戦略的な運用をサポート。データに基づいた最適化で成果を最大化します</p>
                     <ul class="service-features">
                         <li>Instagram・Twitter・TikTok運用</li>
@@ -111,7 +111,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">Meta広告、Google広告の運用から、GA4を活用した詳細分析まで。データドリブンな広告戦略でROIを最大化します</p>
                     <ul class="service-features">
                         <li>Meta広告（Facebook・Instagram）</li>
@@ -131,7 +131,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">チャンネル設計から動画制作、分析まで、YouTubeマーケティングを一括サポート。収益化からM&A支援まで戦略的に構築します</p>
                     <ul class="service-features">
                         <li>チャンネル設計・最適化</li>
@@ -151,7 +151,7 @@ get_header(); ?>
                     </div>
                     <div class="service-toggle">+</div>
                 </div>
-                <div class="service-content" style="display: none;">
+                <div class="service-content">
                     <p class="service-description">データ入力、資料作成、スプレッドシート関数まで、業務効率化をサポート。ルーチンワークの自動化で生産性を向上させます</p>
                     <ul class="service-features">
                         <li>データ入力・整理</li>

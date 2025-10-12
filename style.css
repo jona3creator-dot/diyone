@@ -346,6 +346,7 @@ body {
     font-size: 1.2rem;
     font-weight: bold;
     transition: transform 0.3s ease;
+    flex-shrink: 0;
 }
 
 .service-card.active .service-toggle {
@@ -356,11 +357,11 @@ body {
     padding: 0 2rem;
     max-height: 0;
     overflow: hidden;
-    transition: all 0.4s ease;
+    transition: max-height 0.4s ease, padding 0.4s ease;
 }
 
 .service-card.active .service-content {
-    max-height: 300px;
+    max-height: 400px;
     padding: 2rem;
 }
 
@@ -388,6 +389,30 @@ body {
     left: 0;
     color: #FFD700;
     font-weight: bold;
+}
+
+/* レスポンシブ: タブレット */
+@media (max-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* レスポンシブ: モバイル */
+@media (max-width: 768px) {
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .service-header {
+        padding: 1.5rem;
+    }
+    
+    .service-card.active .service-content {
+        padding: 1.5rem;
+    }
 }
 
 /* 制作フロー */
