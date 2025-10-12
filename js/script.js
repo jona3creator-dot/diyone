@@ -1,6 +1,8 @@
 // DIYONE WordPress Theme JavaScript
 document.addEventListener('DOMContentLoaded', function() {
     
+    console.log('Script loaded'); // デバッグ用
+    
     // スムーススクロール
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
@@ -19,10 +21,29 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 
     // サービスカードの開閉（アコーディオン）
-    document.querySelectorAll('.service-card').forEach(card => {
-        card.addEventListener('click', function() {
-            // 既にactiveの場合は閉じる、そうでなければ開く
-            this.classList.toggle('active');
+    const serviceCards = document.querySelectorAll('.service-card');
+    console.log('Service cards found:', serviceCards.length); // デバッグ用
+    
+    serviceCards.forEach((card, index) => {
+        card.addEventListener('click', function(e) {
+            console.log('Card clicked:', index); // デバッグ用
+            
+            const content = this.querySelector('.service-content');
+            
+            if (content) {
+                const isActive = content.classList.contains('active');
+                console.log('Content is active:', isActive); // デバッグ用
+                
+                // 他のすべてのカードの service-content から active クラスを削除
+                document.querySelectorAll('.service-content').forEach(otherContent => {
+                    otherContent.classList.remove('active');
+                });
+                
+                // クリックしたカードが閉じていた場合のみ開く
+                if (!isActive) {
+                    content.classList.add('active');
+                }
+            }
         });
     });
     
