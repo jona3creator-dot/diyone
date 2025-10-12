@@ -749,7 +749,7 @@ function diyone_get_video_embed($url) {
     return '<p style="color: #666; text-align: center; padding: 2rem;">サポートされていない動画URLです</p>';
 }
 
-// お問い合わせフォームの処理
+// お問い合わせフォームの処理（スプレッドシート連携版）
 function handle_contact_form_submission() {
     if (!isset($_POST['contact_nonce']) || !wp_verify_nonce($_POST['contact_nonce'], 'contact_form_nonce')) {
         wp_die('セキュリティチェックに失敗しました。');
@@ -824,11 +824,82 @@ function handle_contact_form_submission() {
 
     wp_mail($email, $customer_subject, $customer_message, $customer_headers);
 
+    // Googleスプレッドシートに送信
+    $spreadsheet_url = get_option('diyone_spreadsheet_url', '');
+    
+    if (!empty($spreadsheet_url)) {
+        $data = array(
+            'name' => $name,
+            'furigana' => $furigana,
+            'company' => $company,
+            'email' => $email,
+            'phone' => $phone,
+            'service' => $service,
+            'message' => $message
+        );
+        
+        wp_remote_post($spreadsheet_url, array(
+            'method' => 'POST',
+            'timeout' => 45,
+            'headers' => array('Content-Type' => 'application/json'),
+            'body' => json_encode($data)
+        ));
+    }
+
     wp_redirect(home_url('/contact-thanks/'));
     exit;
 }
 add_action('admin_post_submit_contact_form', 'handle_contact_form_submission');
 add_action('admin_post_nopriv_submit_contact_form', 'handle_contact_form_submission');
+
+
+// スプレッドシートURL設定用（管理画面）
+function diyone_add_settings_page() {
+    add_options_page(
+        'DIYONE設定',
+        'DIYONE設定',
+        'manage_options',
+        'diyone-settings',
+        'diyone_settings_page'
+    );
+}
+add_action('admin_menu', 'diyone_add_settings_page');
+
+function diyone_settings_page() {
+    if (isset($_POST['diyone_spreadsheet_url'])) {
+        update_option('diyone_spreadsheet_url', esc_url_raw($_POST['diyone_spreadsheet_url']));
+        echo '<div class="updated"><p>設定を保存しました。</p></div>';
+    }
+    
+    $spreadsheet_url = get_option('diyone_spreadsheet_url', '');
+    ?>
+    <div class="wrap">
+        <h1>DIYONE設定</h1>
+        <form method="post">
+            <table class="form-table">
+                <tr>
+                    <th scope="row">
+                        <label for="diyone_spreadsheet_url">Google Apps Script URL</label>
+                    </th>
+                    <td>
+                        <input type="url" 
+                               id="diyone_spreadsheet_url" 
+                               name="diyone_spreadsheet_url" 
+                               value="<?php echo esc_attr($spreadsheet_url); ?>" 
+                               class="regular-text"
+                               placeholder="https://script.google.com/macros/s/xxxxx/exec">
+                        <p class="description">
+                            Google Apps ScriptをデプロイしたURLを入力してください。<br>
+                            未入力の場合、スプレッドシートへの送信はスキップされます。
+                        </p>
+                    </td>
+                </tr>
+            </table>
+            <?php submit_button('設定を保存'); ?>
+        </form>
+    </div>
+    <?php
+}
 
 // カスタマイザー設定
 function diyone_customize_register($wp_customize) {
@@ -902,3 +973,4 @@ function diyone_ajax_get_video_embed() {
 add_action('wp_ajax_get_video_embed', 'diyone_ajax_get_video_embed');
 add_action('wp_ajax_nopriv_get_video_embed', 'diyone_ajax_get_video_embed');
 ?>
+
