@@ -351,10 +351,11 @@ body {
     flex-shrink: 0;
 }
 
-/* トグルボタンの回転 - service-card に open クラスが付いた時 */
+/* トグルボタンの回転 - service-card に open クラスが付いた時
 .service-card.open .service-toggle {
     transform: rotate(45deg);
 }
+    */
 
 .service-content {
     padding: 0 2rem;
@@ -367,6 +368,7 @@ body {
 .service-card.open .service-content {
     max-height: 400px;
     padding: 2rem;
+    content: '−';
 }
 
 .service-description {
@@ -632,6 +634,108 @@ body {
     color: #666;
     line-height: 1.8;
     font-size: 1rem;
+}
+
+/* 実績（Portfolio）- トップページ表示用 */
+.portfolio {
+    background: white;
+}
+
+/* 実績グリッド - 1行4列表示 */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.portfolio-item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 1;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+.portfolio-item.hidden {
+    display: none;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+}
+
+.portfolio-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-content {
+    padding: 2rem;
+}
+
+.portfolio-content h4 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.portfolio-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.portfolio-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.portfolio-tag {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* もっと見るボタン */
+.more-portfolio {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* レスポンシブ: タブレット（2列） */
+@media (max-width: 1024px) {
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+/* レスポンシブ: モバイル（1列） */
+@media (max-width: 768px) {
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* お客様の声 */
@@ -928,6 +1032,29 @@ body {
     font-size: 0.9rem;
     line-height: 1.6;
     color: #666;
+}
+
+/* プライバシーポリシーの箇条書き - ずれ修正 */
+.privacy-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.privacy-list li {
+    margin-bottom: 0.5rem;
+    position: relative;
+    padding-left: 1.5rem;
+    line-height: 1.6;
+}
+
+.privacy-list li:before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #FFD700;
+    font-weight: bold;
+    font-size: 1.2rem;
 }
 
 .privacy-checkbox {
