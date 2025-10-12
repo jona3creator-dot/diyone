@@ -275,7 +275,9 @@ body {
     margin-right: auto;
 }
 
-/* サービスセクション */
+/* ========================================
+   サービスセクション - 完全版
+   ======================================== */
 .services {
     background: #f8f9fa;
 }
@@ -336,6 +338,7 @@ body {
     color: #333;
 }
 
+/* トグルボタン - +/- 切り替え対応 */
 .service-toggle {
     width: 30px;
     height: 30px;
@@ -347,15 +350,20 @@ body {
     color: white;
     font-size: 1.2rem;
     font-weight: bold;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
     flex-shrink: 0;
+    position: relative;
 }
 
-/* トグルボタンの回転 - service-card に open クラスが付いた時
-.service-card.open .service-toggle {
-    transform: rotate(45deg);
+/* HTMLに文字がない場合、CSSで + を表示 */
+.service-toggle:empty::before {
+    content: '+';
 }
-    */
+
+/* 開いた時は - を表示 */
+.service-card.open .service-toggle:empty::before {
+    content: '−';
+}
 
 .service-content {
     padding: 0 2rem;
@@ -368,7 +376,6 @@ body {
 .service-card.open .service-content {
     max-height: 400px;
     padding: 2rem;
-    content: '−';
 }
 
 .service-description {
@@ -397,19 +404,121 @@ body {
     font-weight: bold;
 }
 
-/* レスポンシブ: タブレット */
+/* ========================================
+   実績（Portfolio）- トップページ表示用
+   ======================================== */
+.portfolio {
+    background: white;
+}
+
+/* 実績グリッド - 1行4列表示（重要！） */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.portfolio-item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    opacity: 1;
+    transform: scale(1);
+    cursor: pointer;
+}
+
+.portfolio-item.hidden {
+    display: none;
+}
+
+.portfolio-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 215, 0, 0.2);
+}
+
+.portfolio-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-content {
+    padding: 2rem;
+}
+
+.portfolio-content h4 {
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.portfolio-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+.portfolio-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.portfolio-tag {
+    background: linear-gradient(135deg, #FFD700, #FFA500);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* もっと見るボタン */
+.more-portfolio {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* ========================================
+   レスポンシブデザイン
+   ======================================== */
+
+/* タブレット: サービス2列、実績2列 */
 @media (max-width: 1024px) {
     .services-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 1.5rem;
     }
+    
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 1.5rem;
+    }
 }
 
-/* レスポンシブ: モバイル */
+/* モバイル: 全て1列 */
 @media (max-width: 768px) {
     .services-grid {
         grid-template-columns: 1fr;
         gap: 1.5rem;
+    }
+    
+    .portfolio-grid {
+        grid-template-columns: 1fr !important;
     }
     
     .service-header {

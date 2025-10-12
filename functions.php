@@ -57,6 +57,17 @@ function diyone_enqueue_scripts() {
 add_action('wp_enqueue_scripts', 'diyone_enqueue_scripts');
 add_action('admin_enqueue_scripts', 'diyone_enqueue_scripts');
 
+// 管理画面専用CSSの読み込み
+function diyone_enqueue_admin_styles() {
+    wp_enqueue_style(
+        'diyone-admin-style',
+        get_template_directory_uri() . '/css/admin-style.css',
+        array(),
+        '1.0.0'
+    );
+}
+add_action('admin_enqueue_scripts', 'diyone_enqueue_admin_styles');
+
 // ポートフォリオカスタム投稿タイプの登録
 function diyone_register_portfolio_post_type() {
     $labels = array(

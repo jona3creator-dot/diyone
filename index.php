@@ -29,7 +29,7 @@ get_header(); ?>
                         <div class="service-icon">🎥</div>
                         <h3 class="service-title">映像制作</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">企業PR動画、商品紹介、イベント映像など、目的に応じた高品質な映像コンテンツを制作。AI技術も活用し効率的で革新的な制作を実現します</p>
@@ -49,7 +49,7 @@ get_header(); ?>
                         <div class="service-icon">🎨</div>
                         <h3 class="service-title">デザイン制作</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">サムネイル、バナー、ロゴ、チラシまで、ブランドイメージを向上させるデザインを提供。AIデザインツールも駆使し、迅速で高品質な制作をお約束します</p>
@@ -69,7 +69,7 @@ get_header(); ?>
                         <div class="service-icon">💻</div>
                         <h3 class="service-title">Web制作</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">コーポレートサイトからECサイトまで、目的に応じたWebサイトを制作。レスポンシブ対応とSEO最適化で成果につながるサイトを提供します</p>
@@ -89,7 +89,7 @@ get_header(); ?>
                         <div class="service-icon">📱</div>
                         <h3 class="service-title">SNS運用</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">Instagram、Twitter、TikTokなど各SNSの特性を活かした戦略的な運用をサポート。データに基づいた最適化で成果を最大化します</p>
@@ -109,7 +109,7 @@ get_header(); ?>
                         <div class="service-icon">📊</div>
                         <h3 class="service-title">広告運用</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">Meta広告、Google広告の運用から、GA4を活用した詳細分析まで。データドリブンな広告戦略でROIを最大化します</p>
@@ -129,7 +129,7 @@ get_header(); ?>
                         <div class="service-icon">📺</div>
                         <h3 class="service-title">YouTube運営とM&A</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">チャンネル設計から動画制作、分析まで、YouTubeマーケティングを一括サポート。収益化からM&A支援まで戦略的に構築します</p>
@@ -149,7 +149,7 @@ get_header(); ?>
                         <div class="service-icon">💼</div>
                         <h3 class="service-title">オンライン事務</h3>
                     </div>
-                    <div class="service-toggle">+</div>
+                    <div class="service-toggle"></div>
                 </div>
                 <div class="service-content">
                     <p class="service-description">データ入力、資料作成、スプレッドシート関数まで、業務効率化をサポート。ルーチンワークの自動化で生産性を向上させます</p>

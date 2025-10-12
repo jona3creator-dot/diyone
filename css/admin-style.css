@@ -1,0 +1,39 @@
+/*
+ * WordPress管理画面専用スタイル
+ * 管理画面でのみ読み込まれます
+ */
+
+/* ポートフォリオ一覧のタイトル列 - グラデーション削除 */
+.wp-list-table .column-title a,
+.wp-list-table .column-title strong {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: initial !important;
+    color: #2271b1 !important;
+    text-decoration: none;
+}
+
+.wp-list-table .column-title a:hover {
+    color: #135e96 !important;
+}
+
+/* 投稿タイトルのデフォルトスタイルを維持 */
+.wp-list-table .row-title {
+    font-weight: 600;
+    color: #2271b1;
+}
+
+/* 公開済みタイトルは通常の色 */
+.wp-list-table .row-title strong {
+    font-weight: 600;
+    color: #000;
+}
+
+/* お客様の声・ポートフォリオのメタボックス */
+.portfolio-meta-box,
+.testimonial-meta-box {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+}
