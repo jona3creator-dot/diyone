@@ -17,37 +17,26 @@ add_action('after_setup_theme', 'diyone_theme_setup');
 // スタイルとスクリプトの読み込み
 function diyone_enqueue_scripts() {
     // 共通CSS（全ページで読み込み）
-    wp_enqueue_style('diyone-style', get_stylesheet_uri(), array(), '1.0.3');
+    wp_enqueue_style('diyone-style', get_stylesheet_uri(), array(), '1.0.4');
+    
+    // ポートフォリオCSS（全ページで読み込み - トップページのモーダルでも使用）
+    wp_enqueue_style('portfolio-style', get_template_directory_uri() . '/css/portfolio.css', array('diyone-style'), '1.0.2');
     
     // 共通JS（全ページで読み込み）
-    wp_enqueue_script('diyone-script', get_template_directory_uri() . '/js/script.js', array(), '1.0.2', true);
+    wp_enqueue_script('diyone-script', get_template_directory_uri() . '/js/script.js', array(), '1.0.3', true);
+    
+    // ポートフォリオJS（全ページで読み込み - トップページのモーダルでも使用）
+    wp_enqueue_script('portfolio-script', get_template_directory_uri() . '/js/portfolio.js', array('diyone-script'), '1.0.2', true);
+    
+    // AJAX用のURLを渡す
+    wp_localize_script('portfolio-script', 'portfolioData', array(
+        'ajaxurl' => admin_url('admin-ajax.php')
+    ));
     
     // トップページまたはホームページの場合
     if (is_front_page() || is_home()) {
         // スライダー専用JS
-        wp_enqueue_script('diyone-slider', get_template_directory_uri() . '/js/slider.js', array('diyone-script'), '1.0.1', true);
-        
-        // ポートフォリオモーダル用CSS（トップページのポートフォリオセクション用）
-        wp_enqueue_style('portfolio-modal-style', get_template_directory_uri() . '/css/portfolio.css', array('diyone-style'), '1.0.1');
-        
-        // ポートフォリオモーダル用JS
-        wp_enqueue_script('portfolio-modal-script', get_template_directory_uri() . '/js/portfolio.js', array('diyone-script'), '1.0.1', true);
-        
-        // AJAX用のURLを渡す
-        wp_localize_script('portfolio-modal-script', 'portfolioData', array(
-            'ajaxurl' => admin_url('admin-ajax.php')
-        ));
-    }
-    
-    // ポートフォリオページ専用
-    if (is_page_template('page-portfolio.php')) {
-        wp_enqueue_style('portfolio-style', get_template_directory_uri() . '/css/portfolio.css', array('diyone-style'), '1.0.1');
-        wp_enqueue_script('portfolio-script', get_template_directory_uri() . '/js/portfolio.js', array('diyone-script'), '1.0.1', true);
-        
-        // AJAX用のURLを渡す
-        wp_localize_script('portfolio-script', 'portfolioData', array(
-            'ajaxurl' => admin_url('admin-ajax.php')
-        ));
+        wp_enqueue_script('diyone-slider', get_template_directory_uri() . '/js/slider.js', array('diyone-script'), '1.0.2', true);
     }
     
     // お問い合わせサンクスページ専用

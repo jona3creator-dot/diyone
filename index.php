@@ -341,13 +341,44 @@ get_header(); ?>
             <!-- もっと見るボタン（修正版） -->
             <div class="more-portfolio">
                 <?php
-                // ポートフォリオページをスラッグで検索
+                // ポートフォリオページを探す（複数の方法で検索）
+                $portfolio_url = '';
+                
+                // 方法1: スラッグ 'portfolio' でページを検索
                 $portfolio_page = get_page_by_path('portfolio');
+                
+                // 方法2: テンプレート 'page-portfolio.php' を使用しているページを検索
+                if (!$portfolio_page) {
+                    $args = array(
+                        'post_type' => 'page',
+                        'meta_query' => array(
+                            array(
+                                'key' => '_wp_page_template',
+                                'value' => 'page-portfolio.php'
+                            )
+                        ),
+                        'posts_per_page' => 1
+                    );
+                    $portfolio_pages = get_posts($args);
+                    if (!empty($portfolio_pages)) {
+                        $portfolio_page = $portfolio_pages[0];
+                    }
+                }
+                
+                // 方法3: タイトルで検索
+                if (!$portfolio_page) {
+                    $portfolio_page = get_page_by_title('ポートフォリオ');
+                }
+                
+                if (!$portfolio_page) {
+                    $portfolio_page = get_page_by_title('Portfolio');
+                }
+                
+                // URLを取得
                 if ($portfolio_page) {
-                    // ページが存在する場合、そのURLを使用
                     $portfolio_url = get_permalink($portfolio_page->ID);
                 } else {
-                    // ページが存在しない場合、デフォルトのURLを使用
+                    // フォールバック: デフォルトURL
                     $portfolio_url = home_url('/portfolio/');
                 }
                 ?>
