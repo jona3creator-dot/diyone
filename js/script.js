@@ -26,23 +26,28 @@ document.addEventListener('DOMContentLoaded', function() {
     
     serviceCards.forEach((card, index) => {
         card.addEventListener('click', function(e) {
+            // クリックされた要素がリンクでないことを確認
+            if (e.target.tagName === 'A') {
+                return;
+            }
+            
             console.log('Card clicked:', index); // デバッグ用
             
-            const content = this.querySelector('.service-content');
+            const isOpen = this.classList.contains('open');
+            console.log('Card is open:', isOpen); // デバッグ用
             
-            if (content) {
-                const isActive = content.classList.contains('active');
-                console.log('Content is active:', isActive); // デバッグ用
-                
-                // 他のすべてのカードの service-content から active クラスを削除
-                document.querySelectorAll('.service-content').forEach(otherContent => {
-                    otherContent.classList.remove('active');
-                });
-                
-                // クリックしたカードが閉じていた場合のみ開く
-                if (!isActive) {
-                    content.classList.add('active');
+            // 他のすべてのカードから open クラスを削除
+            serviceCards.forEach(otherCard => {
+                if (otherCard !== this) {
+                    otherCard.classList.remove('open');
                 }
+            });
+            
+            // クリックしたカードが閉じていた場合のみ開く
+            if (!isOpen) {
+                this.classList.add('open');
+            } else {
+                this.classList.remove('open');
             }
         });
     });

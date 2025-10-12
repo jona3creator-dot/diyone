@@ -286,6 +286,7 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
     gap: 2rem;
     margin-top: 3rem;
+    align-items: start;   
 }
 
 .service-card {
@@ -350,8 +351,8 @@ body {
     flex-shrink: 0;
 }
 
-/* トグルボタンの回転 - service-content が active の時 */
-.service-card:has(.service-content.active) .service-toggle {
+/* トグルボタンの回転 - service-card に open クラスが付いた時 */
+.service-card.open .service-toggle {
     transform: rotate(45deg);
 }
 
@@ -362,8 +363,8 @@ body {
     transition: max-height 0.4s ease, padding 0.4s ease;
 }
 
-/* service-content が active の時のみ開く */
-.service-content.active {
+/* service-card に open クラスが付いた時のみ開く */
+.service-card.open .service-content {
     max-height: 400px;
     padding: 2rem;
 }
@@ -413,7 +414,7 @@ body {
         padding: 1.5rem;
     }
     
-    .service-content.active {
+    .service-card.open .service-content {
         padding: 1.5rem;
     }
 }
