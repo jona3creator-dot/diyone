@@ -129,6 +129,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const mobileOverlay = document.querySelector('.mobile-menu-overlay');
     const mobileClose = document.querySelector('.mobile-menu-close');
     
+    // 🔥 ここに追加が必要！
+    if (mobileOverlay) {
+        mobileOverlay.style.display = 'none';
+        mobileOverlay.classList.remove('active');
+    }
+
+
     if (mobileToggle && mobileOverlay) {
         mobileToggle.addEventListener('click', function() {
             mobileOverlay.style.display = 'block';

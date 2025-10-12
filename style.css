@@ -113,8 +113,9 @@ body {
     transition: 0.3s;
 }
 
+/* 初期状態で完全非表示 */
 .mobile-menu-overlay {
-    display: none;
+    display: none; /* 追加: 初期状態で完全非表示 */
     position: fixed;
     top: 0;
     left: 0;
@@ -133,7 +134,7 @@ body {
     background: white;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
-    padding-top: 4rem;
+    padding: 4rem 2rem 2rem 2rem;  /* 上 右 下 左 */
 }
 
 /* アクティブ時のみ表示 */
