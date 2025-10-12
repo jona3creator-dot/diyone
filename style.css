@@ -1201,10 +1201,17 @@ body {
     transform: translateY(-2px);
 }
 
+/* 送信中の状態 */
 .form-submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* くるくる回るアイコン */
+.form-submit:disabled::after {
+    content: '';
+    /* ... ローディングアニメーション ... */
+    animation: spin 0.8s linear infinite;
 }
 
 /* 会社概要 */

@@ -52,6 +52,26 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
+    // お問い合わせフォームの送信処理
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            const submitButton = this.querySelector('.form-submit');
+            
+            if (submitButton) {
+                // ボタンを無効化
+                submitButton.disabled = true;
+                
+                // テキストを変更
+                submitButton.textContent = '送信中...';
+                
+                // スタイルを変更
+                submitButton.style.opacity = '0.7';
+                submitButton.style.cursor = 'wait';
+            }
+        });
+    }
+    
     // フェードインアニメーション
     const observerOptions = {
         threshold: 0.1,
